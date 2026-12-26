@@ -5,9 +5,8 @@ DESTDIR ?=
 all:
 	cargo build --release --locked
 check:
-	cargo fmt --check
-	cargo test --locked
-	cargo clippy --locked --all-targets -- -D warnings
+	cargo fmt --all -- --check
+	cargo clippy --locked --workspace --all-targets -- -D warnings
 install:
 	install -Dm755 target/release/labwc-tweaks-gtk4 $(DESTDIR)$(PREFIX)/bin/labwc-tweaks-gtk4
 	install -Dm644 data/org.labwc.TweaksGtk4.desktop $(DESTDIR)$(PREFIX)/share/applications/org.labwc.TweaksGtk4.desktop

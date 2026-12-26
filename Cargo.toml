@@ -1,32 +1,64 @@
-[package]
-name = "labwc-tweaks-gtk4"
+[workspace]
+members = ["core"]
+
+[workspace.package]
 version = "0.1.0"
-edition = "2021"
+edition = "2024"
 rust-version = "1.89"
 license = "GPL-2.0-only"
+repository = "https://github.com/mendescotta/labwc-tweaks-gtk4"
+
+[package]
+name = "labwc-tweaks-gtk4"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
 description = "Native Rust GTK4 settings for labwc"
 readme = "README.md"
 keywords = ["labwc", "wayland", "gtk4", "settings"]
 categories = ["gui"]
-include = [
-    "/Cargo.toml",
-    "/Cargo.lock",
-    "/LICENSE",
-    "/Makefile",
-    "/README.md",
-    "/src/**/*.rs",
-    "/data/*",
-    "/docs/*.md",
-    "/tools/*.py",
-]
+
 [dependencies]
 gtk = { package = "gtk4", version = "0.9" }
-xmltree = { version = "0.11", features = ["attribute-order"] }
-[dev-dependencies]
-tempfile = "3"
+labwc-tweaks-core = { path = "core" }
+
+[lints]
+workspace = true
 
 [profile.release]
 opt-level = "s"
 lto = "thin"
 codegen-units = 1
 strip = true
+
+[workspace.lints.rust]
+unsafe_code = "deny"
+unused_must_use = "deny"
+unreachable_pub = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+as_conversions = "warn"
+dbg_macro = "warn"
+expect_used = "warn"
+explicit_iter_loop = "warn"
+implicit_clone = "warn"
+manual_let_else = "warn"
+map_unwrap_or = "warn"
+match_same_arms = "warn"
+multiple_unsafe_ops_per_block = "warn"
+needless_pass_by_value = "warn"
+panic = "warn"
+redundant_closure_for_method_calls = "warn"
+semicolon_if_nothing_returned = "warn"
+todo = "warn"
+too_many_lines = "warn"
+undocumented_unsafe_blocks = "warn"
+unimplemented = "warn"
+uninlined_format_args = "warn"
+unwrap_used = "warn"
+wildcard_imports = "warn"
