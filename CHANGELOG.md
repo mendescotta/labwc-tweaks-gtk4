@@ -1,5 +1,14 @@
 # Changelog
 
+## Unreleased
+
+- The configuration logic is a crate of its own, without the standard library.
+  The unmaintained XML parser is replaced; gtk4 is the only dependency.
+- Fixed: Italian labels were never used, and an empty LC_MESSAGES hid LANG.
+- Fixed: a tab in an attribute was lost after saving twice.
+- Fixed: decimal values such as 0.30000000000000004 were saved after several steps.
+- rc.xml must be UTF-8.
+
 ## 0.1.0
 
 First public release.

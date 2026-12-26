@@ -7,7 +7,7 @@ the editor or machine stopped mid-save, the next start restores the originals.
 If another program edited a file in the meantime, recovery refuses to overwrite
 that edit and the editor reports:
 
-    Recovery paused: <file> was changed by another program; journal retained at <path>
+    Recovery paused: <file> was changed by another program; the save journal is kept
 
 Nothing has been lost: the file on disk is untouched and `<file>.bak` holds the
 content from before the interrupted save.
@@ -23,5 +23,5 @@ content from before the interrupted save.
 4. Delete `DIR/.labwc-tweaks-journal` and restart the editor. A journal that is
    left in place is replayed on every start.
 
-An "Unrecognized save journal" or "Invalid recovery path" error means the
+An "Unrecognized save journal", "Invalid recovery path" or "Invalid recovery data" error means the
 journal was damaged or edited; apply step 3 by hand and delete it.
